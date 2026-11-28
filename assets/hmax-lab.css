@@ -111,3 +111,4 @@ main :is(div,span,p,label,button,small)[style*="font-size:9px"],main :is(div,spa
 .upg-label,.user-risk-label,.user-notes-label {font:500 12px var(--font-body)!important;letter-spacing:.3px!important;}
 .user-profile-name {font-size:18px;}
 #feedback-toggle-btn {font:500 13px var(--font-body)!important;letter-spacing:0!important;}
+#view-alerts>div:last-child {overflow-x:auto!important;}

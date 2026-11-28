@@ -42,6 +42,10 @@ var HmaxLab = {
   }
 };
 document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth < 900) {
+    document.getElementById('sidebar').classList.add('collapsed');
+    document.querySelector('main').classList.add('sidebar-hidden');
+  }
   // Existing navigation was pointer-only; retain the handlers and add keyboard support.
   document.querySelectorAll('.nav-item, .modal-tab').forEach(function(el) {
     if (el.tagName === 'BUTTON') return;
