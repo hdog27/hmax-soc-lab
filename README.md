@@ -17,7 +17,9 @@ All activity shown in the simulator is training data. This is not a live product
 
 ## Current baseline
 
-The initial import preserves the deployed interface and existing scenarios. Deployment changes already included are the page title, sharing metadata, favicon, and social preview image. The readability, branding, optional beginner section, and evidence consistency improvements are planned work, not completed features.
+The initial import is recorded in [docs/BASELINE.md](docs/BASELINE.md). The customized interface now includes larger, clearer text; an optional beginner section within the full queue; a compact alert-facts view with expandable evidence; a short orientation; and hmax branding with original credits in About.
+
+Case-data fixes prevent enrichment and notes from carrying over between alerts, constrain parsed fields to explicit log keys, and align the first sign-in case with its Finance Director profile. The original scenario IDs and browser storage keys are retained. See [docs/CHANGES.md](docs/CHANGES.md) for validation and scope.
 
 ## Run locally
 
@@ -33,12 +35,26 @@ Open http://localhost:8000/ in a browser. The production site serves these stati
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Simulator application, styles, scripts, and scenario data |
+| `index.html` | App layout, original base styles, and social metadata |
+| `assets/simulator.js` | Upstream simulator logic and scenario data, with targeted fixes |
+| `assets/hmax-lab.css` | Readability and layout changes |
+| `assets/hmax-lab.js` | Alert-facts presentation, case profile context, and keyboard navigation |
+| `tests/` | Regression checks for case isolation and parsing |
 | `favicon.svg` | Browser tab icon |
 | `og-soc-training-v1.jpg` | Social sharing preview |
 | `docs/upstream-README.md` | Original project documentation |
 | `docs/BASELINE.md` | Source revision and initial import checksums |
 | `LICENSE` | Original CC0 1.0 license |
+
+## Checks
+
+Requires Node.js; no npm installation is needed:
+
+```sh
+node --check assets/simulator.js
+node --check assets/hmax-lab.js
+node --test tests/case-isolation.test.cjs
+```
 
 ## Attribution and license
 
